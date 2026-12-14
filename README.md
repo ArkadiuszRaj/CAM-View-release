@@ -45,8 +45,9 @@ from there by itself, and the program offers its own updates (the box at the bot
 - `cam-view-<version>-x86_64.AppImage`: no installation, `chmod +x` and run it.
 
 Built on Ubuntu 24.04: glibc 2.38 or newer (Ubuntu 24.04, Debian 13, Fedora 39 and later).
-A USB3 Vision camera needs the udev rule given in the manual (and in the program) for the
-user to open it. There are no Windows and macOS packages yet: the grabber is C++ on libusb and
+The `.deb` installs a udev rule (`/lib/udev/rules.d/70-cam-view-usb3-vision.rules`) that gives
+every USB3 Vision camera to the user at the computer and to the group `plugdev`; with the
+AppImage the rule is put in by hand, as the manual (chapter 3) and the program say. There are no Windows and macOS packages yet: the grabber is C++ on libusb and
 libzip, built here for Linux only. The packages are built by `make packages` (`make deb`,
 `make appimage`).
 
@@ -72,4 +73,20 @@ make test    # the type check, vitest, the grabber's own checks
 make e2e     # the window in Chromium, a mouse and a tablet's touch
 ```
 
-MIT licence. © 2026 Arkadiusz Raj (hijax_pl)
+The browser of `make e2e` is found by View-Shell's `chromiumPath`
+(`src/view-shell/tools/chromium.mjs`): the one of `VIEW_CHROMIUM` (the family's variable),
+`CAM_VIEW_CHROMIUM` or `START_VIEW_CHROMIUM`, else playwright-core's own, else the newest
+installed in `~/.cache/ms-playwright`.
+
+The manual test plan (in Polish): docs/testy-manualne.md, use cases in
+the order one works, each marked for an agent (Linux, Playwright on Xvfb, the test-pattern
+camera) or a person (a real USB3 Vision camera, unplugging it, real touch); the cases shared by
+the View family are in View-Shell's `docs/testy-manualne-wspolne.md`, the checklist on the
+hardware in docs/sprzet.md.
+
+## Licence
+
+Copyright © 2024–2026 Arkadiusz Raj. Freeware: free to use, also commercially, and to pass on
+unmodified; no warranty. The full text: [LICENSE](LICENSE); the components of other authors in
+a package and their licences (Node.js, fastify, React; the grabber's libusb-1.0, LGPL-2.1+, a
+separate library beside it, and libzip, BSD-3-Clause): its THIRD-PARTY-NOTICES.
