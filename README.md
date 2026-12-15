@@ -5,7 +5,7 @@ a histogram and statistics of the whole frame, saturated pixels marked, the valu
 pointer; the camera's GenICam features (exposure, gain, the region of the sensor…) are set
 in the window. One of the View family of programs (Start View starts them).
 
-!The CAM View window
+![The CAM View window](img/okno.png)
 
 **State:** the window, the server and the grabber work through VantaStack RT (`u3v-sdk`, a
 submodule in `grabber/vanta`). Everything is tested against the SDK's virtual test-pattern
@@ -43,6 +43,10 @@ from there by itself, and the program offers its own updates (the box at the bot
 - `cam-view_<version>_amd64.deb`: `sudo apt install ./cam-view_…deb` (/opt/cam-view, the
   command `cam-view`, the menu entry);
 - `cam-view-<version>-x86_64.AppImage`: no installation, `chmod +x` and run it.
+
+The manual as PDF:
+[CAM-View-manual.pdf](https://github.com/ArkadiuszRaj/CAM-View-release/releases/latest/download/CAM-View-manual.pdf),
+[CAM-View-podrecznik.pdf](https://github.com/ArkadiuszRaj/CAM-View-release/releases/latest/download/CAM-View-podrecznik.pdf).
 
 Built on Ubuntu 24.04: glibc 2.38 or newer (Ubuntu 24.04, Debian 13, Fedora 39 and later).
 The `.deb` installs a udev rule (`/lib/udev/rules.d/70-cam-view-usb3-vision.rules`) that gives
